@@ -78,6 +78,22 @@
     bindEvents();
     applyTheme();
 
+    // Update live nav badge counts from dataset
+    const s = db?.stats || {};
+    const navCounts = {
+      active: s.total_active,
+      suspended: s.total_suspended,
+      non_renewed: s.total_non_renewed,
+      withdrawn: s.total_withdrawn
+    };
+    Object.keys(navCounts).forEach(k => {
+      document.querySelectorAll(`[data-nav-count="${k}"]`).forEach(node => {
+        if (typeof navCounts[k] === 'number') {
+          node.textContent = navCounts[k].toLocaleString('fr-FR');
+        }
+      });
+    });
+
     const urlParams = new URLSearchParams(window.location.search);
     const query = urlParams.get('q') || urlParams.get('dci') || urlParams.get('code');
     if (query) {

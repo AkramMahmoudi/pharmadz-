@@ -367,7 +367,54 @@
   }
 
   function onDataReady() {
-    renderHeroStats();
+    const pageMode = document.body?.dataset?.page || null;
+    if (pageMode) {
+      state.currentTab = pageMode;
+    }
+
+    // Update live nav badge counts across pages
+    const s = db?.stats || {};
+    const navCounts = {
+      active: s.total_active,
+      suspended: s.total_suspended,
+      non_renewed: s.total_non_renewed,
+      withdrawn: s.total_withdrawn
+    };
+    Object.keys(navCounts).forEach(k => {
+      document.querySelectorAll(`[data-nav-count="${k}"]`).forEach(node => {
+        if (typeof navCounts[k] === 'number') {
+          node.textContent = navCounts[k].toLocaleString('fr-FR');
+        }
+      });
+    });
+
+    // Support ?q= query parameter on list pages
+    const urlParams = new URLSearchParams(window.location.search);
+    const qParam = urlParams.get('q');
+    if (qParam && el.searchInput) {
+      state.searchQuery = qParam.trim();
+      el.searchInput.value = state.searchQuery;
+      if (el.clearSearchBtn) el.clearSearchBtn.style.display = state.searchQuery ? 'block' : 'none';
+    }
+
+    if (el.statsGrid) renderHeroStats();
+
+    if (pageMode === 'generics_explorer') {
+      if (el.explorerView) {
+        el.explorerView.style.display = 'block';
+        renderGenericsExplorer();
+      }
+      return;
+    }
+
+    if (pageMode === 'stats') {
+      if (el.statsView) {
+        el.statsView.style.display = 'block';
+        renderStatsView();
+      }
+      return;
+    }
+
     populateCategorySelectors();
     renderCategoryCards();
     render();
@@ -949,17 +996,22 @@
       el.clearSearchBtn.style.display = 'block';
     }
     state.currentPage = 1;
+    // Redirect to dedicated search page when triggered from explorer/stats pages
+    if (!el.productsContainer) {
+      window.location.href = `search.html?q=${encodeURIComponent(dci)}`;
+      return;
+    }
     // Switch to active tab if on special view
     if (state.currentTab === 'generics_explorer' || state.currentTab === 'stats') {
       state.currentTab = 'active';
       el.tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === 'active'));
-      el.normalViewContainer.style.display = 'block';
-      el.explorerView.style.display = 'none';
-      el.statsView.style.display = 'none';
+      if (el.normalViewContainer) el.normalViewContainer.style.display = 'block';
+      if (el.explorerView) el.explorerView.style.display = 'none';
+      if (el.statsView) el.statsView.style.display = 'none';
     }
     render();
     window.scrollTo({ top: el.productsContainer.offsetTop - 120, behavior: 'smooth' });
-    showToast(state.lang === 'ar' ? `عرض جميع بدائل: ${dci}` : `Affichage des équivalents de : ${dci}`);
+    showToast(`Affichage des équivalents de : ${dci}`);
   }
 
   // Pagination Renderer
