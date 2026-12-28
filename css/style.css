@@ -1852,6 +1852,10 @@ body {
   width: 1%;
 }
 
+.minimal-rows-table td:nth-child(2) {
+  min-width: 95px;
+}
+
 /* Keep Dosage readable without pushing other columns off-screen */
 .minimal-rows-table td:nth-child(3) {
   max-width: 195px;
