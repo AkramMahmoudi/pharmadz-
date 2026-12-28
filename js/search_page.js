@@ -13,11 +13,13 @@
     manufacturer_lab: "Laboratoire détenteur :",
     therapeutic_category: "Classe thérapeutique :",
     tab_active: "Spécialités Actives (Nomenclature)",
+    tab_suspended: "Suspension Temporaire",
     tab_non_renewed: "Non Renouvelés",
     tab_withdrawn: "Retraits du Marché",
     filter_all: "Tous",
     no_results: "Aucun produit pharmaceutique ne correspond à vos critères.",
     status_active: "🟢 Actif",
+    status_suspended: "🟠 Suspension Temporaire",
     status_non_renewed: "🟡 Non Renouvelé",
     status_withdrawn: "🔴 Retiré",
     mode_code_active: "🎯 Correspondance par Code DCI (Nomenclature)",
@@ -34,7 +36,7 @@
     selectedDciRoot: null,
     selectedLab: null,
     searchMode: 'code', // 'code' | 'dci' | 'lab'
-    activeSubTab: 'active', // 'active' | 'non_renewed' | 'withdrawn'
+    activeSubTab: 'active', // 'active' | 'suspended' | 'non_renewed' | 'withdrawn'
     filterType: 'all', // 'all' | 'RE' | 'GE' | 'I' | 'F'
     allMedsIndex: []
   };
@@ -128,6 +130,7 @@
     };
 
     pushItems(db.active || [], 'active');
+    pushItems(db.suspended || [], 'suspended');
     pushItems(db.non_renewed || [], 'non_renewed');
     pushItems(db.withdrawn || [], 'withdrawn');
 
@@ -346,6 +349,7 @@
 
     let statusTag = '';
     if (med.sourceType === 'active') statusTag = `<span class="badge" style="background:#dcfce7;color:#15803d;">${I18N.status_active}</span>`;
+    else if (med.sourceType === 'suspended') statusTag = `<span class="badge" style="background:#ffedd5;color:#c2410c;">${I18N.status_suspended}</span>`;
     else if (med.sourceType === 'non_renewed') statusTag = `<span class="badge" style="background:#fef3c7;color:#b45309;">${I18N.status_non_renewed}</span>`;
     else statusTag = `<span class="badge" style="background:#fee2e2;color:#991b1b;">${I18N.status_withdrawn}</span>`;
 
@@ -431,14 +435,17 @@
 
   function updateTabBadges() {
     const activeCount = getMatchingAlternatives(db.active || []).length;
+    const suspendedCount = getMatchingAlternatives(db.suspended || []).length;
     const nonRenewedCount = getMatchingAlternatives(db.non_renewed || []).length;
     const withdrawnCount = getMatchingAlternatives(db.withdrawn || []).length;
 
     const bActive = document.getElementById('badge-count-active');
+    const bSuspended = document.getElementById('badge-count-suspended');
     const bNonRenewed = document.getElementById('badge-count-non-renewed');
     const bWithdrawn = document.getElementById('badge-count-withdrawn');
 
     if (bActive) bActive.textContent = activeCount;
+    if (bSuspended) bSuspended.textContent = suspendedCount;
     if (bNonRenewed) bNonRenewed.textContent = nonRenewedCount;
     if (bWithdrawn) bWithdrawn.textContent = withdrawnCount;
   }
@@ -448,9 +455,10 @@
     if (!state.selectedMed || !el.rowsTbody) return;
 
     let targetList = [];
-    if (state.activeSubTab === 'active') targetList = db.active;
-    else if (state.activeSubTab === 'non_renewed') targetList = db.non_renewed;
-    else if (state.activeSubTab === 'withdrawn') targetList = db.withdrawn;
+    if (state.activeSubTab === 'active') targetList = db.active || [];
+    else if (state.activeSubTab === 'suspended') targetList = db.suspended || [];
+    else if (state.activeSubTab === 'non_renewed') targetList = db.non_renewed || [];
+    else if (state.activeSubTab === 'withdrawn') targetList = db.withdrawn || [];
 
     let alts = getMatchingAlternatives(targetList);
 

@@ -69,9 +69,10 @@
     },
     fr: {
       site_title: "Nomenclature Nationale des Produits Pharmaceutiques",
-      site_subtitle: "République Algérienne Démocratique et Populaire - Ministère de l'Industrie Pharmaceutique (Version Août 2024 - 2026)",
+      site_subtitle: "République Algérienne Démocratique et Populaire - Ministère de l'Industrie Pharmaceutique (Version Octobre 2026)",
       search_placeholder: "Rechercher par nom de marque, DCI, code, N° d'enregistrement, laboratoire...",
       active_tab: "Nomenclature Active",
+      suspended_tab: "Suspension Temporaire",
       non_renewed_tab: "Non Renouvelés",
       withdrawn_tab: "Retraits",
       generics_explorer_tab: "Guide des Génériques & Équivalents",
@@ -131,7 +132,7 @@
   const state = {
     lang: 'fr',
     theme: localStorage.getItem('pharmadz_theme') || 'light',
-    currentTab: 'active', // 'active' | 'non_renewed' | 'withdrawn' | 'generics_explorer' | 'stats'
+    currentTab: 'active', // 'active' | 'suspended' | 'non_renewed' | 'withdrawn' | 'generics_explorer' | 'stats'
     searchQuery: '',
     selectedCategory: 'all',
     selectedType: 'all', // 'all' | 'GE' | 'RE' | 'BIO'
@@ -562,9 +563,10 @@
   function getFilteredItems() {
     if (!db) return [];
     let list = [];
-    if (state.currentTab === 'active') list = db.active;
-    else if (state.currentTab === 'non_renewed') list = db.non_renewed;
-    else if (state.currentTab === 'withdrawn') list = db.withdrawn;
+    if (state.currentTab === 'active') list = db.active || [];
+    else if (state.currentTab === 'suspended') list = db.suspended || [];
+    else if (state.currentTab === 'non_renewed') list = db.non_renewed || [];
+    else if (state.currentTab === 'withdrawn') list = db.withdrawn || [];
 
     const q = state.searchQuery.toLowerCase();
     const cat = state.selectedCategory;
@@ -934,7 +936,7 @@
   }
 
   function findItemByKey(key) {
-    const all = [...(db.active || []), ...(db.non_renewed || []), ...(db.withdrawn || [])];
+    const all = [...(db.active || []), ...(db.suspended || []), ...(db.non_renewed || []), ...(db.withdrawn || [])];
     return all.find(i => getItemKey(i) === key);
   }
 
@@ -1102,7 +1104,7 @@
       </div>
     `;
 
-    if (item.source === 'withdrawn') {
+    if (item.source === 'withdrawn' || item.withdrawal_date || item.withdrawal_reason) {
       gridHtml += `
         <div class="detail-item" style="border-color: #fda4af; background: #fff1f2;">
           <span class="detail-label" style="color: #e11d48;">${t.withdrawal_date}</span>
