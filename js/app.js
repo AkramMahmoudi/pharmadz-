@@ -397,6 +397,10 @@
       if (el.clearSearchBtn) el.clearSearchBtn.style.display = state.searchQuery ? 'block' : 'none';
     }
 
+    if (pageMode === 'home') {
+      return;
+    }
+
     if (el.statsGrid) renderHeroStats();
 
     if (pageMode === 'generics_explorer') {

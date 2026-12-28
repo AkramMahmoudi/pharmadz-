@@ -6,22 +6,17 @@
     <title>PharmaDZ - Nomenclature Nationale des Produits Pharmaceutiques</title>
     <meta
       name="description"
-      content="Plateforme officielle de consultation de la Nomenclature Nationale des Produits Pharmaceutiques en Algérie : classification thérapeutique, DCI, génériques et princeps."
+      content="Portail officiel de consultation de la Nomenclature Nationale des Produits Pharmaceutiques en Algérie (Version Octobre 2026)."
     />
-
-    <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
-
-    <!-- Main Stylesheet -->
-    <link rel="stylesheet" href="css/style.css?v=202610" />
+    <link rel="stylesheet" href="css/style.css?v=202610b" />
   </head>
-  <body data-page="active">
-    <!-- ================= Site Header ================= -->
+  <body data-page="home">
     <header class="site-header">
       <div class="container header-inner">
         <a href="index.html" class="brand-wrapper">
@@ -31,47 +26,17 @@
               <span>PharmaDZ</span>
               <span class="brand-badge">Octobre 2026</span>
             </h1>
-            <p>
-              Ministère de l'Industrie Pharmaceutique • Nomenclature Nationale
-            </p>
+            <p>Ministère de l'Industrie Pharmaceutique • Nomenclature Nationale</p>
           </div>
         </a>
 
         <div class="header-actions">
-          <button
-            id="btn-fav-filter"
-            class="btn btn-outline btn-pill"
-            title="Afficher les favoris"
-          >
-            <span style="color: #eab308">★</span>
-            <span data-i18n="favorites_only">Favoris</span>
-          </button>
-
-          <button id="btn-export-csv" class="btn btn-primary btn-pill">
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span data-i18n="export_csv">Exporter CSV</span>
-          </button>
-
+          <a href="search.html" class="btn btn-primary btn-pill">
+            <span>🔍</span>
+            <span>Recherche Rapide</span>
+          </a>
           <button id="btn-theme-toggle" class="btn-icon" title="Changer de thème">
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
           </button>
@@ -79,244 +44,113 @@
       </div>
     </header>
 
-    <!-- ================= Unified Multi-Page Navigation ================= -->
-    <nav class="site-nav" aria-label="Navigation principale">
-      <div class="container site-nav-inner">
-        <a href="index.html" class="site-nav-link active">
-          <span>🟢</span><span>Nomenclature Active</span>
-          <span class="site-nav-badge" data-nav-count="active">5 394</span>
-        </a>
-        <a href="search.html" class="site-nav-link">
-          <span>🔍</span><span>Recherche Code DCI</span>
-        </a>
-        <a href="suspension.html" class="site-nav-link">
-          <span>🟠</span><span>Suspension Temporaire</span>
-          <span class="site-nav-badge" data-nav-count="suspended">90</span>
-        </a>
-        <a href="non-renouveles.html" class="site-nav-link">
-          <span>🟡</span><span>Non Renouvelés</span>
-          <span class="site-nav-badge" data-nav-count="non_renewed">1 490</span>
-        </a>
-        <a href="retraits.html" class="site-nav-link">
-          <span>🔴</span><span>Retraits</span>
-          <span class="site-nav-badge" data-nav-count="withdrawn">2 679</span>
-        </a>
-        <a href="generiques.html" class="site-nav-link">
-          <span>🧬</span><span>Guide Génériques</span>
-        </a>
-        <a href="statistiques.html" class="site-nav-link">
-          <span>📊</span><span>Statistiques</span>
-        </a>
-      </div>
-    </nav>
-
-    <!-- ================= Compact Page Banner ================= -->
-    <section class="page-banner">
-      <div class="container page-banner-inner">
-        <div>
-          <h2 class="page-banner-title">🟢 Nomenclature Active</h2>
-          <p class="page-banner-subtitle">
-            Répertoire officiel des spécialités pharmaceutiques enregistrées (Version Octobre 2026)
-          </p>
-        </div>
-        <span class="page-banner-pill pill-active">
-          <span data-nav-count="active">5 394</span> produits actifs
-        </span>
+    <section class="page-banner" style="padding-block: 2rem 1.75rem">
+      <div class="container" style="text-align: center; max-width: 780px">
+        <h2 class="page-banner-title" style="justify-content: center; font-size: 1.85rem">
+          Nomenclature Nationale des Produits Pharmaceutiques
+        </h2>
+        <p class="page-banner-subtitle" style="font-size: 0.98rem; margin-top: 0.5rem">
+          République Algérienne Démocratique et Populaire — Choisissez une section ci-dessous pour consulter les données (Version Octobre 2026).
+        </p>
       </div>
     </section>
 
-    <!-- ================= Main Content Container ================= -->
-    <main class="container" style="padding-top: 1.5rem">
-      <div id="normal-view-container">
-        <!-- Search & Filters Hub -->
-        <div class="search-hub">
-          <div class="search-primary-row">
-            <div class="search-input-box">
-              <span class="search-icon">🔍</span>
-              <input
-                type="text"
-                id="search-input"
-                class="search-input"
-                placeholder="Rechercher par nom commercial, DCI, code, N° enregistrement, laboratoire..."
-                autocomplete="off"
-              />
-              <button
-                id="clear-search-btn"
-                class="clear-search-btn"
-                title="Effacer"
-              >
-                ✕
-              </button>
-            </div>
+    <main class="container">
+      <div class="hub-grid">
+        <a href="nomenclature.html" class="hub-card">
+          <div class="hub-card-top">
+            <div class="hub-card-icon" style="background: #dcfce7; color: #15803d">🟢</div>
+            <span class="hub-card-count" style="background: #dcfce7; color: #15803d">
+              <span data-nav-count="active">5 394</span> produits
+            </span>
           </div>
-
-          <div class="filter-pills-row">
-            <span class="filter-group-label" data-i18n="type_label">Type :</span>
-            <span class="pill-filter active" data-filter-type="all" data-i18n="all">Tous</span>
-            <span class="pill-filter" data-filter-type="GE">🧬 Générique (GE)</span>
-            <span class="pill-filter" data-filter-type="RE">⭐ Princeps (RE)</span>
-            <span class="pill-filter" data-filter-type="BIO">🧪 Biosimilaire (BIO)</span>
-
-            <span class="filter-group-label" style="margin-left: 1rem" data-i18n="origin_label">Origine :</span>
-            <span class="pill-filter active" data-filter-origin="all" data-i18n="all">Tous</span>
-            <span class="pill-filter" data-filter-origin="F">🇩🇿 Production Locale (F)</span>
-            <span class="pill-filter" data-filter-origin="I">🌐 Importation (I)</span>
+          <div class="hub-card-title">Nomenclature Active</div>
+          <div class="hub-card-desc">
+            Répertoire complet des médicaments enregistrés avec 28 classes thérapeutiques, filtres avancés, grille/tableau et export CSV.
           </div>
+          <span class="hub-card-cta">Ouvrir la nomenclature →</span>
+        </a>
 
-          <div class="filter-selects-row">
-            <div class="filter-select-wrapper">
-              <label for="cat-select" class="filter-select-label" data-i18n="category_label">
-                Classe Thérapeutique (28 classes) :
-              </label>
-              <select id="cat-select" class="filter-select">
-                <option value="all">Toutes les classes thérapeutiques</option>
-              </select>
-            </div>
-
-            <div class="filter-select-wrapper">
-              <label for="list-select" class="filter-select-label">
-                Tableau des substances vénéneuses :
-              </label>
-              <select id="list-select" class="filter-select">
-                <option value="all">Toutes les listes</option>
-                <option value="LISTE I">Liste I</option>
-                <option value="LISTE II">Liste II</option>
-                <option value="STUPEFIANT">Stupéfiants</option>
-              </select>
-            </div>
-
-            <div class="filter-select-wrapper">
-              <label for="disp-select" class="filter-select-label">
-                Circuit de dispensation :
-              </label>
-              <select id="disp-select" class="filter-select">
-                <option value="all">Tous (Officine & Hôpital)</option>
-                <option value="OFF">Officine (OFF)</option>
-                <option value="HOP">Hôpital (HOP)</option>
-              </select>
-            </div>
+        <a href="search.html" class="hub-card">
+          <div class="hub-card-top">
+            <div class="hub-card-icon" style="background: #f3e8ff; color: #7c3aed">🔍</div>
+            <span class="hub-card-count" style="background: #f3e8ff; color: #7c3aed">Code DCI</span>
           </div>
-        </div>
-
-        <!-- Category Browser Cards Section -->
-        <section class="categories-section">
-          <div class="section-head">
-            <h3 class="section-title">
-              <span>📚</span>
-              <span>Parcourir par Classe Thérapeutique</span>
-            </h3>
+          <div class="hub-card-title">Recherche Code DCI & Équivalents</div>
+          <div class="hub-card-desc">
+            Interface rapide en tableau : saisissez un médicament pour extraire son Code DCI et voir tous ses équivalents Princeps, Générique, Importé et DZ Local.
           </div>
-          <div id="cat-carousel" class="cat-carousel"></div>
-        </section>
+          <span class="hub-card-cta">Lancer la recherche →</span>
+        </a>
 
-        <!-- Results Toolbar -->
-        <div class="results-toolbar">
-          <div>
-            <span id="results-count" class="results-count"></span>
-            <div id="active-filter-tags" class="active-filters-tags"></div>
+        <a href="suspension.html" class="hub-card">
+          <div class="hub-card-top">
+            <div class="hub-card-icon" style="background: #ffedd5; color: #c2410c">🟠</div>
+            <span class="hub-card-count" style="background: #ffedd5; color: #c2410c">
+              <span data-nav-count="suspended">90</span> produits
+            </span>
           </div>
-
-          <div class="toolbar-controls">
-            <select id="sort-select" class="sort-select">
-              <option value="brand_asc">Nom commercial (A - Z)</option>
-              <option value="brand_desc">Nom commercial (Z - A)</option>
-              <option value="dci_asc">DCI (A - Z)</option>
-              <option value="code">Code de la nomenclature</option>
-              <option value="date">Date d'enregistrement récente</option>
-            </select>
-
-            <div class="per-page-select-box">
-              <select id="per-page-select" class="sort-select">
-                <option value="24">24 / page</option>
-                <option value="48">48 / page</option>
-                <option value="96">96 / page</option>
-                <option value="all">Afficher tout</option>
-              </select>
-            </div>
-
-            <div class="view-toggle">
-              <button class="view-btn active" data-view="grid" title="Affichage Grille">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="3" y="3" width="7" height="7"></rect>
-                  <rect x="14" y="3" width="7" height="7"></rect>
-                  <rect x="14" y="14" width="7" height="7"></rect>
-                  <rect x="3" y="14" width="7" height="7"></rect>
-                </svg>
-              </button>
-              <button class="view-btn" data-view="table" title="Affichage Tableau">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="8" y1="6" x2="21" y2="6"></line>
-                  <line x1="8" y1="12" x2="21" y2="12"></line>
-                  <line x1="8" y1="18" x2="21" y2="18"></line>
-                  <line x1="3" y1="6" x2="3.01" y2="6"></line>
-                  <line x1="3" y1="12" x2="3.01" y2="12"></line>
-                  <line x1="3" y1="18" x2="3.01" y2="18"></line>
-                </svg>
-              </button>
-            </div>
+          <div class="hub-card-title">Suspension Temporaire</div>
+          <div class="hub-card-desc">
+            Liste dédiée aux spécialités pharmaceutiques faisant l'objet d'une suspension temporaire (mise à jour Octobre 2026).
           </div>
-        </div>
+          <span class="hub-card-cta">Consulter les suspensions →</span>
+        </a>
 
-        <div id="products-container"></div>
-        <div id="pagination-wrapper" class="pagination-wrapper"></div>
+        <a href="non-renouveles.html" class="hub-card">
+          <div class="hub-card-top">
+            <div class="hub-card-icon" style="background: #fef3c7; color: #b45309">🟡</div>
+            <span class="hub-card-count" style="background: #fef3c7; color: #b45309">
+              <span data-nav-count="non_renewed">1 490</span> produits
+            </span>
+          </div>
+          <div class="hub-card-title">Produits Non Renouvelés</div>
+          <div class="hub-card-desc">
+            Consultez l'ensemble des décisions d'enregistrement non renouvelées avec recherche par nom, DCI, laboratoire ou code.
+          </div>
+          <span class="hub-card-cta">Voir les non renouvelés →</span>
+        </a>
+
+        <a href="retraits.html" class="hub-card">
+          <div class="hub-card-top">
+            <div class="hub-card-icon" style="background: #fee2e2; color: #991b1b">🔴</div>
+            <span class="hub-card-count" style="background: #fee2e2; color: #991b1b">
+              <span data-nav-count="withdrawn">2 679</span> produits
+            </span>
+          </div>
+          <div class="hub-card-title">Retraits du Marché</div>
+          <div class="hub-card-desc">
+            Base complète des produits retirés du marché avec leurs dates et motifs officiels de retrait.
+          </div>
+          <span class="hub-card-cta">Consulter les retraits →</span>
+        </a>
+
+        <a href="generiques.html" class="hub-card">
+          <div class="hub-card-top">
+            <div class="hub-card-icon" style="background: #ccfbf1; color: #0f766e">🧬</div>
+            <span class="hub-card-count" style="background: #ccfbf1; color: #0f766e">DCI</span>
+          </div>
+          <div class="hub-card-title">Guide des Génériques & DCI</div>
+          <div class="hub-card-desc">
+            Explorez les principales substances actives (DCI) et accédez rapidement aux spécialités commerciales équivalentes.
+          </div>
+          <span class="hub-card-cta">Explorer les génériques →</span>
+        </a>
+
+        <a href="statistiques.html" class="hub-card">
+          <div class="hub-card-top">
+            <div class="hub-card-icon" style="background: #e0f2fe; color: #0369a1">📊</div>
+            <span class="hub-card-count" style="background: #e0f2fe; color: #0369a1">Analyses</span>
+          </div>
+          <div class="hub-card-title">Statistiques & Analyses</div>
+          <div class="hub-card-desc">
+            Indicateurs clés du marché algérien : taux de génériques, production locale, principaux laboratoires et classes thérapeutiques.
+          </div>
+          <span class="hub-card-cta">Voir les statistiques →</span>
+        </a>
       </div>
     </main>
 
-    <!-- ================= Product Detail Modal ================= -->
-    <div id="product-modal" class="modal-overlay" role="dialog" aria-modal="true">
-      <div class="modal-container">
-        <div class="modal-header">
-          <div class="modal-header-info">
-            <h2 id="modal-brand-title">Nom de Marque</h2>
-            <div id="modal-dci-subtitle" class="modal-dci">
-              Dénomination Commune Internationale
-            </div>
-          </div>
-          <button id="modal-close-btn" class="modal-close-btn" title="Fermer">✕</button>
-        </div>
-
-        <div class="modal-body">
-          <div id="modal-details-grid" class="detail-grid"></div>
-          <div class="modal-generics-section">
-            <div class="modal-generics-head">
-              <h4
-                style="
-                  font-size: 1rem;
-                  font-weight: 700;
-                  color: var(--text-main);
-                  display: flex;
-                  align-items: center;
-                  gap: 0.4rem;
-                "
-              >
-                <span>🧬</span>
-                <span data-i18n="generic_alternatives_title">
-                  Génériques et équivalents avec la même DCI
-                </span>
-              </h4>
-            </div>
-            <div id="modal-generics-list" class="modal-generics-list"></div>
-          </div>
-        </div>
-
-        <div class="modal-footer">
-          <button id="modal-print-btn" class="btn btn-outline">
-            <span data-i18n="print_sheet">Imprimer la fiche technique</span>
-          </button>
-          <button
-            class="btn btn-primary"
-            onclick="
-              document.getElementById('product-modal').classList.remove('open');
-              document.body.style.overflow = '';
-            "
-          >
-            <span data-i18n="close">Fermer</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ================= Footer ================= -->
     <footer class="site-footer" style="margin-top: 2rem; padding-block: 1.5rem">
       <div class="container footer-content">
         <div style="font-weight: 700; font-size: 0.95rem; color: var(--text-main)">
