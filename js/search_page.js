@@ -390,7 +390,7 @@
           <span class="summary-val" style="font-size: 0.85rem;" title="${med.lab}">${med.lab || '—'}</span>
         </div>
 
-        <div class="summary-item" style="border-left: 1px solid var(--border-color); padding-left: 0.75rem;">
+        <div class="summary-item summary-item-mode">
           <span style="font-size: 0.8rem; font-weight: 700; color: var(--primary-700); background: var(--primary-50); padding: 0.2rem 0.5rem; border-radius: var(--radius-sm);">
             ${modeText}
           </span>
@@ -529,31 +529,31 @@
 
       html += `
         <tr class="${isTarget ? 'row-target' : ''}" data-brand="${item.brand}">
-          <td>
-            <div style="display: flex; align-items: center; gap: 0.35rem;">
+          <td data-label="Spécialité" class="td-brand">
+            <div style="display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap;">
               <span class="med-brand-link">${item.brand}</span>
               ${isTarget ? `<span class="badge" style="background:#e0e7ff;color:#3730a3;font-size:0.68rem;padding:0.1rem 0.35rem;">Recherché</span>` : ''}
             </div>
             <div style="font-size: 0.72rem; color: var(--text-muted); font-family: monospace;">N° ${item.reg || '—'}</div>
           </td>
-          <td>
+          <td data-label="Code DCI">
             <span class="summary-code-val" style="font-size: 0.8rem; padding: 0.15rem 0.45rem;">
               ${item.code || '—'}
             </span>
           </td>
-          <td>
+          <td data-label="Dosage">
             <span class="dosage-badge-val">${item.dosage || '—'}</span>
           </td>
-          <td style="font-size: 0.82rem; color: var(--text-muted);">
+          <td data-label="Forme" style="font-size: 0.82rem; color: var(--text-muted);">
             ${item.form || '—'}
           </td>
-          <td>
+          <td data-label="Type">
             ${typeBadge}
           </td>
-          <td>
+          <td data-label="Statut">
             ${originBadge}
           </td>
-          <td>
+          <td data-label="Laboratoire">
             <div style="font-size: 0.85rem; font-weight: 600; color: var(--text-main);" title="${item.lab}">
               ${item.lab || '—'}
             </div>
@@ -561,14 +561,14 @@
               ${item.country || '—'}
             </div>
           </td>
-          <td style="font-size: 0.82rem; color: var(--text-muted);">
+          <td data-label="Conditionnement" style="font-size: 0.82rem; color: var(--text-muted);">
             ${item.pkg || '—'}
           </td>
       `;
 
       if (isWithdrawn) {
         html += `
-          <td style="font-size: 0.78rem; color: #9f1239; background: #fff1f2;">
+          <td data-label="Retrait" class="td-withdrawal" style="font-size: 0.78rem; color: #9f1239; background: #fff1f2;">
             <strong>${item.withdrawal_date || ''}</strong> : ${item.withdrawal_reason || '—'}
           </td>
         `;

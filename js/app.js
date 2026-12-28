@@ -862,21 +862,21 @@
 
       html += `
         <tr data-key="${key}">
-          <td>
+          <td data-label="Favori" class="td-fav">
             <button class="btn-fav ${isFav ? 'active' : ''}" data-fav-key="${key}">★</button>
           </td>
-          <td style="font-family: monospace; font-weight: bold; color: var(--primary-600);">${item.code || ''}</td>
-          <td>
+          <td data-label="${t.code}" style="font-family: monospace; font-weight: bold; color: var(--primary-600);">${item.code || '—'}</td>
+          <td data-label="Nom de marque" class="td-brand">
             <span class="table-brand-link" data-show-detail="${key}">${item.brand || '—'}</span>
           </td>
-          <td style="font-weight: 600;">${item.dci || '—'}</td>
-          <td>${item.form || '—'}</td>
-          <td>${item.dosage || '—'}</td>
-          <td>${item.pkg || '—'}</td>
-          <td>${typeBadge}</td>
-          <td>${originBadge}</td>
-          <td title="${item.lab || ''}">${(item.lab || '').substring(0, 25)}...</td>
-          <td>
+          <td data-label="DCI" style="font-weight: 600;">${item.dci || '—'}</td>
+          <td data-label="${t.form}">${item.form || '—'}</td>
+          <td data-label="${t.dosage}">${item.dosage || '—'}</td>
+          <td data-label="${t.packaging}">${item.pkg || '—'}</td>
+          <td data-label="Type">${typeBadge}</td>
+          <td data-label="Origine">${originBadge}</td>
+          <td data-label="${t.lab}" title="${item.lab || ''}">${(item.lab || '—').length > 25 ? (item.lab || '').substring(0, 25) + '...' : (item.lab || '—')}</td>
+          <td data-label="Actions" class="td-actions">
             <button class="btn-card-generics" data-find-generics="${item.dci}" style="padding: 0.25rem 0.5rem;">
               🧬
             </button>
