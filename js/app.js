@@ -155,6 +155,10 @@
   const el = {};
 
   function initApp() {
+    const pageMode = document.body?.dataset?.page || null;
+    if (pageMode) {
+      state.currentTab = pageMode;
+    }
     cacheDom();
     bindEvents();
     applyTheme();
@@ -461,8 +465,8 @@
       el.langBtn.title = state.lang === 'ar' ? 'Passer en Français' : 'التحويل إلى العربية';
     }
 
-    // Re-render categories and data
-    if (db) {
+    // Re-render categories and data only on list pages
+    if (db && el.productsContainer) {
       populateCategorySelectors();
       renderCategoryCards();
       render();
@@ -703,7 +707,7 @@
 
   // Main Render Routine
   function render() {
-    if (!db || state.currentTab === 'generics_explorer' || state.currentTab === 'stats') return;
+    if (!db || !el.productsContainer || state.currentTab === 'home' || state.currentTab === 'generics_explorer' || state.currentTab === 'stats') return;
 
     const t = I18N[state.lang];
     const isAr = state.lang === 'ar';
